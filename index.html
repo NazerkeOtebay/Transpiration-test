@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Транспирация, тыныс алу, анаэробты кезең: тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+:root{--bg:#f2f8f1;--card:#fff;--ink:#12301c;--mut:#557060;--leaf:#1f8a4c;--deep:#0d4a28;--soft:#e2f2e6;--sun:#ffc93c;--line:#d6e8da;--bad:#d2402f;--badbg:#fde9e6;--ok:#1c8a45;--okbg:#e3f6e7}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif}
+body{-webkit-user-select:none;user-select:none}
+h1,h2{font-family:Rubik,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:760px;margin:auto;padding:0 16px}
+.hero{background:radial-gradient(circle at 85% 15%,#3fbf6f 0,transparent 55%),linear-gradient(160deg,#0a3a1f,#13693a 60%,#1f8a4c);color:#effbf2;padding:40px 0 34px}
+.hero h1{font-size:clamp(28px,5.5vw,44px);font-weight:800}
+.hero p{color:#c9ecd3;margin:12px 0 0}
+.rules{display:grid;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.rules li{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;margin:22px 0;box-shadow:0 6px 24px rgba(13,74,40,.06)}
+label{font-weight:800;display:block;margin:0 0 6px}
+input[type=text]{width:100%;font:inherit;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-bottom:14px;-webkit-user-select:text;user-select:text}
+input[type=text]:focus{outline:none;border-color:var(--leaf)}
+.btn{font:800 17px Rubik,sans-serif;background:var(--sun);color:#3b2a00;border:0;border-radius:14px;padding:14px 26px;cursor:pointer;box-shadow:0 4px 0 #c99410}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #c99410}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--bad);font-weight:700;min-height:1.5em;margin:0 0 8px}
+#quiz,#res{display:none}
+.top{display:flex;align-items:center;gap:14px;margin:22px 0 0}
+.prog{flex:1}
+.prog .t{display:flex;justify-content:space-between;font-weight:800;color:var(--mut);font-size:15px}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--leaf);width:0;transition:width .3s}
+.ring{width:74px;height:74px;position:relative;flex:none}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px Rubik,sans-serif}
+.ring.low b{color:var(--bad)}.ring.low .arc{stroke:var(--bad)}
+.arc{transition:stroke-dashoffset .25s linear}
+.qt{font:700 clamp(19px,3.4vw,23px)/1.3 Rubik,sans-serif;margin:0 0 6px}
+.hint{color:var(--leaf);font-weight:800;font-size:15px;margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;font:600 17px Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 16px;cursor:pointer}
+.opt:hover{border-color:#9fd1ae}
+.opt .l{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font:800 15px Rubik,sans-serif;color:var(--deep)}
+.opt.sq .l{border-radius:8px}
+.opt.sel{border-color:var(--leaf);background:var(--soft)}
+.opt.sel .l{background:var(--leaf);color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.foot small{color:var(--mut);font-weight:600}
+.warn{display:none;background:var(--badbg);color:var(--bad);font-weight:800;border-radius:12px;padding:10px 14px;margin:14px 0 0}
+.warn.show{display:block}
+#res{text-align:center}
+.big{font:800 64px Rubik,sans-serif;color:var(--leaf);margin:10px 0}
+.stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.stats span{border-radius:20px;padding:6px 14px;font-weight:800}
+.gf{margin-top:16px;font-weight:800}
+.modal{position:fixed;inset:0;background:rgba(10,30,18,.6);display:none;place-items:center;padding:16px;z-index:9}
+.modal.show{display:grid}
+.mbox{background:#fff;border-radius:20px;padding:26px;max-width:440px;text-align:center}
+.mbox .ic{font-size:44px}
+.mbox p{color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+ <h1>Транспирация, тыныс алу және анаэробты кезең</h1>
+ <p>Биология · өзіндік тест</p>
+ <ul class="rules">
+  <li>⏱ Әр сұраққа 30 секунд. Уақыт біткенде келесі сұраққа өзі өтеді.</li>
+  <li>🔀 Сұрақтардың да, жауаптардың да реті әр оқушыда әртүрлі.</li>
+  <li>↩ Алдыңғы сұраққа қайта оралуға болмайды.</li>
+  <li>⚠ Вкладкадан шықсаң немесе бетті жаңартсаң, мұғалімге бірден хабар барады.</li>
+ </ul>
+</div></header>
+
+<main class="wrap">
+ <section class="card" id="start">
+  <label for="nm">Аты-жөнің</label>
+  <input type="text" id="nm" autocomplete="name" placeholder="Мысалы: Айгерім Сейтқали">
+  <label for="cl">Сыныбың</label>
+  <input type="text" id="cl" placeholder="Мысалы: 9 «А»">
+  <p class="err" id="err"></p>
+  <button class="btn" id="go">Тестті бастау →</button>
+ </section>
+
+ <section id="quiz">
+  <div class="top">
+   <div class="prog"><div class="t"><span id="cnt">1 / 45</span><span id="who"></span></div><div class="bar"><i id="fill"></i></div></div>
+   <div class="ring" id="ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34" fill="none" stroke="var(--line)" stroke-width="8"/><circle class="arc" id="arc" cx="40" cy="40" r="34" fill="none" stroke="var(--leaf)" stroke-width="8" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="0"/></svg><b id="sec">30</b></div>
+  </div>
+  <div class="warn" id="warn"></div>
+  <article class="card" id="qcard"></article>
+ </section>
+
+ <section class="card" id="res"></section>
+</main>
+
+<div class="modal" id="modal" role="alertdialog" aria-modal="true" aria-labelledby="mt"><div class="mbox"><div class="ic">⚠</div><h2 id="mt">Сен тест бетінен шықтың</h2><p id="mp">Бұл туралы мұғалімге хабар жіберілді.</p><button class="btn" id="mok">Тестті жалғастыру</button></div></div>
+
+<script>
+// ===== МҰҒАЛІМ БАПТАУЛАРЫ =====
+// Google Form: viewform сілтемесі және сұрақтардың entry нөмірлері (алдын ала толтырылған сілтемеден алынады)
+const GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSfg2LC_JhW3oPgeozXElGIWJTiJb_VpMlehw_FlANJMkRB2cg/viewform',
+ e:{name:'1258314830',score:'1291871346',tabs:'1629500171',code:'1711718229',pct:'1779936894',time:'1633648193',wrong:'1894139814'}};
+const TEST='Транспирация тесті';
+const PER_Q=30;            // бір сұраққа секунд
+const KEY='trans-quiz-v1'; // localStorage кілті
+// ==============================
+
+// t:'mc' бір жауап, 'ms' бірнеше жауап; a: дұрыс вариант(тар)ының индексі; n: файлдағы нөмірі
+const Q=[
+{n:1,t:'mc',q:'Транспирацияның физикалық үдеріс екенін дәлелдейтін белгі:',o:['Жасушалардың тірі болуы','Су молекулалары арасындағы сутектік байланыстың үзілуі','Лептесіктің ашылуы','Ферменттердің қатысуы'],a:[1]},
+{n:2,t:'mc',q:'АТФ гидролизі не үшін қажет?',o:['Жасушаны салқындату үшін','Жасушаны энергиямен қамтамасыз ету үшін','Генетикалық ақпарат беру үшін','Су жинау үшін'],a:[1]},
+{n:3,t:'mc',q:'Қоршаған орта температурасы жоғарылағанда:',o:['Булану баяулайды','Транспирация азаяды','Транспирация күшейеді','Лептесіктер міндетті түрде жабылады'],a:[2]},
+{n:4,t:'mc',q:'Ауа ылғалдылығы төмен болса:',o:['Булану баяулайды','Транспирация күшейеді','Лептесік жабылады','Су молекулалары жиналады'],a:[1]},
+{n:5,t:'mc',q:'Лептесік мөлшері ең аз өсімдік:',o:['Бидай','Үйеңкі','Үрмебұршақ','Күнбағыс'],a:[3]},
+{n:6,t:'mc',q:'Ғалымдар дерегіне сүйенсек, ең көп су буландыратын орман:',o:['Қарағай','Емен','Шырша','Үйеңкі'],a:[2]},
+{n:7,t:'mc',q:'Лептесіктерін түнде ашатын өсімдіктер:',o:['Су мол ортада өседі','Ыстық әрі құрғақ жерде өседі','Суық климатқа тән','Тек суда өседі'],a:[1]},
+{n:8,t:'mc',q:'Жарыққа байланысты лептесіктің ашылуы:',o:['Барлық өсімдіктерде түнде ашылады','Суы жеткілікті өсімдіктерде күндіз ашық','Барлық өсімдіктерде тәулік бойы жабық','Тек қыста ашылады'],a:[1]},
+{n:9,t:'ms',q:'Желдің транспирацияға әсері:',o:['Әсер етпейді','Тек фотосинтезге әсер етеді','Булануды жылдамдатады','Су сіңуін арттырады','Булану төмендейді','Лептесігін жауып алады'],a:[2,5]},
+{n:10,t:'mc',q:'Глюкозаның аэробты ыдырауында неше кДж бөлінеді?',o:['2730 кДж','2600 кДж','2921 кДж','150 кДж'],a:[1]},
+{n:11,t:'mc',q:'2 моль сүт қышқылының CO₂ мен H₂O-ға дейін толық тотығуында неше кДж бөлінеді?',o:['2730 кДж','2600 кДж','2921 кДж','150 кДж'],a:[0]},
+{n:12,t:'mc',q:'Митохондрияға тасымалданған ПЖҚ-ның CO₂ және H₂O-ға дейін толық тотығуы үшін міндетті түрде не қажет?',o:['Сутектің төрт атомы','2 АТФ молекуласы','Оттектің қатысуы','Сүт қышқылының болуы'],a:[2]},
+{n:13,t:'mc',q:'Анаэробты гликолиз нәтижесінде түзілмейді:',o:['АТФ','Пирожүзім қышқылы','НАД·Н','Оттек'],a:[3]},
+{n:14,t:'mc',q:'АТФ химиялық табиғаты бойынша:',o:['Нәруыз','Көмірсу','Энергия','Нуклеотид'],a:[3]},
+{n:15,t:'mc',q:'АТФ құрамына кіретін азотты негіз:',o:['Фосфор','Рибоза','Энергия','Аденин'],a:[3]},
+{n:16,t:'mc',q:'АТФ гидролизі кезінде не түзіледі?',o:['АДФ + су','АДФ + фосфор қышқылы','Глюкоза','Ақуыз'],a:[1]},
+{n:17,t:'mc',q:'Жасушаның энергетикалық жүйесінің ПӘК-і бу машиналарының (…%) ғана емес, іштей жану қозғалтқыштарының да (…%) ПӘК-інен біршама асып кетеді.',o:['12–15, 30','12–15, 35','10–12, 50'],a:[1]},
+{n:18,t:'mc',q:'Қарқынды физикалық жұмыс кезінде не байқалады?',o:['Фотосинтез күшейеді','Оттек жетіспеушілігі туындайды','АТФ түзілуі тоқтайды','Глюкоза жиналады'],a:[1]},
+{n:19,t:'mc',q:'Он реакциядан тұратын көпсатылы процесс:',o:['Аэробты','Энергетикалық алмасу','Анаэробты','Анаболизм'],a:[2]},
+{n:20,t:'mc',q:'Атмосферадағы азот мөлшері тыныс алғанда өзгереді.',o:['Иә','Жоқ','Кейде','Тек оттек жетіспегенде'],a:[1]},
+{n:21,t:'mc',q:'Анаэробты гликолиз кезінде сутек акцепторы:',o:['Су','ФАД','НАД','АТФ'],a:[2]},
+{n:22,t:'mc',q:'Өкпедегі қысым тыныс алған кезде қандай болады?',o:['Атмосфералық қысымнан жоғары','Атмосфералықпен тең','Атмосфералық қысымнан төмен','Тұрақты'],a:[2]},
+{n:23,t:'mc',q:'Егер CO₂ деңгейі қанда жоғары болса, тыныс қандай болады?',o:['Баяу','Жиілейді','Өзгермейді','Тек тыныс шығарғанда'],a:[1]},
+{n:24,t:'mc',q:'АТФ-тің кәдімгі нуклеотидтен айырмашылығы ЕМЕС белгі:',o:['Үш фосфат қалдығы бар','Макроэргиялық байланыстар болады','Азотты негізі жоқ','Энергия жинақтайды'],a:[2]},
+{n:25,t:'ms',q:'Сүт қышқылы бактериялары мен саңырауқұлақтардың ашуы нәтижесінде алынады:',o:['Этил спирті','Қатық','CO₂','Айран','Ацетон','Мал шаруашылығына сүрлем','Сірке қышқылы'],a:[1,3,5]},
+{n:26,t:'mc',q:'Микроорганизмдер мен өсімдіктер жасушаларында ПЖҚ-ның тұрақты соңғы өнімге айналу процесі … деп аталады.',o:['Гликолиз','Анаболизм','CO₂','Ашу'],a:[3]},
+{n:27,t:'ms',q:'Ашытқы саңырауқұлақтары ПЖҚ-ны … ыдыратады.',o:['Этил спирті','Қатық','CO₂','Айран','Ацетон','Мал шаруашылығына сүрлем','Сірке қышқылы'],a:[0,2]},
+{n:28,t:'ms',q:'Басқа микроорганизмдердің ашуы …, … түзілуімен аяқталады.',o:['Этил спирті','Қатық','CO₂','Айран','Ацетон','Мал шаруашылығына сүрлем','Сірке қышқылы'],a:[4,6]},
+{n:29,t:'mc',q:'Анаэробты гликолиз кезінде ПЖҚ неше үшкөміртекті молекулаға ыдырайды?',o:['4','5','2','3'],a:[3]},
+{n:30,t:'mc',q:'Анаэробты гликолиздің соңғы өнімі неге байланысты әртүрлі болады?',o:['Жасушаның мөлшеріне','Оттек қатысына','Глюкозаның мөлшеріне','Температураға'],a:[1]},
+{n:31,t:'mc',q:'Глюкозаның сүт қышқылына айналуында босап шығатын энергия мөлшері:',o:['2730 кДж','2600 кДж','2921 кДж','150 кДж'],a:[3]},
+{n:32,t:'mc',q:'Глюкоза толық тотыққанда босап шығатын энергия:',o:['2730 кДж','2600 кДж','2921 кДж','150 кДж'],a:[2]},
+{n:34,t:'mc',q:'Өкпеде газ алмасу қай жерде жүреді?',o:['Бронхыларда','Альвеолаларда','Мұрын қуысында','Көмейде'],a:[1]},
+{n:35,t:'mc',q:'Сүт қышқылында энергия тиімділігі:',o:['5%','100%','50%','40,8%'],a:[3]},
+{n:36,t:'mc',q:'Капиллярлар көп торлаған мүшелерде не нәрсе болмайды?',o:['Бронхы','Делдал','Альвеола','Капилляр'],a:[1]},
+{n:37,t:'mc',q:'Тыныс алғанда және шығарғанда мөлшері өзгермейтін ауа құрамындағы зат:',o:['Тыныс алу көлемі','Қордағы көлем','Қосымша көлем','Қалдық көлем'],a:[0]},
+{n:38,t:'ms',q:'Тыныс шығарғанда:',o:['Диафрагма босаңсиды','Диафрагма жиырылады','Өкпедегі қысым төмен','Өкпедегі қысым жоғары','Өкпе көлемі кіші','Өкпе көлемі үлкен'],a:[0,3,4]},
+{n:39,t:'mc',q:'Қабырғааралық бұлшықеттер жиырылған кезде өкпе не істейді?',o:['Төмен тартылады','Алға және жан-жағына созылады','Қысқарады','Өзгермейді'],a:[1]},
+{n:40,t:'mc',q:'Адам қалыпты тыныс алып, артынша терең тыныс алуы:',o:['Тыныс алу көлемі','Қордағы көлем','Қосымша көлем','Қалдық көлем'],a:[2]},
+{n:41,t:'mc',q:'Адам қалыпты тыныс шығарғаннан кейін шығаратын ауа мөлшері:',o:['Тыныс алу көлемі','Қордағы көлем','Қосымша көлем','Қалдық көлем'],a:[1]},
+{n:42,t:'mc',q:'Адам қалыпты тыныс алғанда ауа жұтып, сонша шығарады:',o:['Тыныс алу көлемі','Қордағы көлем','Қосымша көлем','Қалдық көлем'],a:[0]},
+{n:43,t:'mc',q:'Адам қайтыс болғаннан кейін де өкпеде қалатын ауа мөлшері:',o:['Тыныс алу көлемі','Қордағы көлем','Қосымша көлем','Қалдық көлем'],a:[3]},
+{n:44,t:'mc',q:'Дене дамуы жақсы жетілген адамда ӨТС көрсеткіші қанша литр?',o:['2,7 л','3,5 л','6,5–7 л','6–7,5 л'],a:[3]},
+{n:45,t:'mc',q:'ӨТС көрсеткіші неге байланысты өзгереді?',o:['Тек бой ұзындығына','Тек жынысына','Дене дамуына','Тек жасына'],a:[2]},
+{n:46,t:'mc',q:'Тыныс алу қозғалыстарының саны жаңа туған нәрестеде 1 минутта қандай?',o:['16–18','20–25','60','8–10'],a:[2]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=a.slice();for(let k=a.length-1;k>0;k--){const r=Math.floor(Math.random()*(k+1));[a[k],a[r]]=[a[r],a[k]]}return a};
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const AB='ABCDEFG';
+let S=null,tid=0,away=false;
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const who=()=>S.name+(S.cls?' ('+S.cls+')':'');
+const elapsed=()=>Math.round(((S.end||Date.now())-S.t0)/1000);
+const counts=()=>`Вкладкадан шығу: ${S.leaves} рет · Жаңарту: ${S.reloads} рет`;
+
+// ---- Google Form-ға жіберу ----
+function post(v){
+ const fd=new URLSearchParams();for(const k in GF.e)fd.append('entry.'+GF.e[k],v[k]??'');
+ const url=GF.url.replace('/viewform','/formResponse');
+ try{if(navigator.sendBeacon&&navigator.sendBeacon(url,fd))return Promise.resolve()}catch(e){}
+ return fetch(url,{method:'POST',mode:'no-cors',body:fd,keepalive:true});
+}
+function report(what){ // вкладка / жаңарту туралы бірден хабар
+ post({name:`⚠ ${who()} · ${TEST} · ${what}`,score:'—',pct:'—',time:fmt(elapsed()),
+  wrong:`${S.i+1}/${Q.length}-сұрақта`,tabs:counts(),code:'ОҚИҒА'});
+}
+
+// ---- Бастау ----
+$('go').onclick=()=>{
+ const nm=$('nm').value.trim(),cl=$('cl').value.trim();
+ if(nm.length<3){$('err').textContent='Аты-жөніңді толық жаз.';return}
+ S={name:nm,cls:cl,order:shuf(Q.map((_,i)=>i)),opts:Q.map(q=>shuf(q.o.map((_,j)=>j))),
+    ans:{},i:0,dl:0,t0:Date.now(),leaves:0,reloads:0,lastLeave:0,done:false,sent:false};
+ save();show('quiz');openQ();
+};
+
+function show(id){['start','quiz','res'].forEach(s=>$(s).style.display=s===id?'block':'none');scrollTo(0,0)}
+
+function openQ(){
+ if(S.i>=Q.length)return finish();
+ if(!S.dl){S.dl=Date.now()+PER_Q*1000;save()}
+ const qi=S.order[S.i],q=Q[qi],sel=S.ans[qi]||[];
+ $('cnt').textContent=(S.i+1)+' / '+Q.length;$('who').textContent=who();
+ $('fill').style.width=S.i/Q.length*100+'%';
+ $('qcard').innerHTML=`<p class="qt">${esc(q.q)}</p>${q.t==='ms'?'<p class="hint">Бірнеше дұрыс жауап бар — барлығын белгіле</p>':''}
+  <div class="opts">${S.opts[qi].map((j,k)=>`<button class="opt${q.t==='ms'?' sq':''}${sel.includes(j)?' sel':''}" data-j="${j}"><span class="l">${AB[k]}</span>${esc(q.o[j])}</button>`).join('')}</div>
+  <div class="foot"><small>Жауапты белгілеп, «Келесі» бас</small><button class="btn" id="next">${S.i===Q.length-1?'Аяқтау ✓':'Келесі →'}</button></div>`;
+ $('next').onclick=nextQ;
+ clearInterval(tid);tid=setInterval(tick,250);tick();
+}
+$('qcard').addEventListener('click',e=>{
+ const b=e.target.closest('.opt');if(!b||S.done)return;
+ const qi=S.order[S.i],q=Q[qi],j=+b.dataset.j,v=S.ans[qi]||[];
+ S.ans[qi]=q.t==='ms'?(v.includes(j)?v.filter(x=>x!==j):[...v,j]):[j];save();
+ $('qcard').querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',S.ans[qi].includes(+o.dataset.j)));
+});
+function tick(){
+ const l=Math.max(0,Math.ceil((S.dl-Date.now())/1000));
+ $('sec').textContent=l;$('arc').style.strokeDashoffset=213.6*(1-l/PER_Q);
+ $('ring').classList.toggle('low',l<=10);
+ if(l<=0)nextQ();
+}
+function nextQ(){clearInterval(tid);S.i++;S.dl=0;save();openQ()}
+
+// ---- Нәтиже ----
+const right=qi=>{const v=(S.ans[qi]||[]).slice().sort(),a=Q[qi].a.slice().sort();return v.length===a.length&&v.every((x,k)=>x===a[k])};
+function finish(){
+ clearInterval(tid);
+ if(!S.done){S.done=true;S.end=Date.now();save()}
+ const ok=Q.filter((_,qi)=>right(qi)).length,p=Math.round(ok/Q.length*100);
+ const wrong=Q.map((q,qi)=>right(qi)?0:q.n).filter(Boolean).sort((a,b)=>a-b);
+ show('res');
+ const msg=p>=85?'Тамаша нәтиже! 🌿':p>=65?'Жарайсың, жақсы нәтиже!':p>=45?'Жаман емес, тағы қайталап көр.':'Берілме, тақырыпты қайта оқып шық!';
+ $('res').innerHTML=`<h2>${esc(S.name)}, ${msg}</h2><div class="big">${p}%</div>
+  <div class="stats"><span style="background:var(--okbg);color:var(--ok)">✓ Дұрыс: ${ok}</span><span style="background:var(--badbg);color:var(--bad)">✗ Қате: ${Q.length-ok}</span><span style="background:var(--soft)">⏱ ${fmt(elapsed())}</span></div>
+  ${S.leaves||S.reloads?`<p style="color:var(--bad);font-weight:800">${counts()}</p>`:''}
+  <div class="gf" id="gf">${S.sent?'<span style="color:var(--ok)">✓ Нәтижең мұғалімге жіберілген</span>':'Нәтиже мұғалімге жіберіліп жатыр…'}</div>`;
+ if(!S.sent){
+  const v={name:`${who()} · ${TEST}`,score:ok+' / '+Q.length,pct:p+'%',time:fmt(elapsed()),
+   wrong:`Файлдағы №: ${wrong.join(', ')||'жоқ'}`,tabs:counts(),
+   code:String((ok*7919+wrong.reduce((a,b)=>a+b,0)*131+4271)%9973)};
+  post(v).then(()=>{S.sent=true;save();$('gf').innerHTML='<span style="color:var(--ok)">✓ Нәтижең мұғалімге жіберілді</span>'})
+   .catch(()=>{const qs=Object.entries(GF.e).map(([k,id])=>'entry.'+id+'='+encodeURIComponent(v[k])).join('&');
+    $('gf').innerHTML=`<p>Интернет әлсіз болды. Батырманы басып жібер:</p><a class="btn" href="${GF.url}?usp=pp_url&${qs}" target="_blank" rel="noopener">Нәтижені жіберу ✉</a>`});
+ }
+}
+
+// ---- Вкладкадан шығу / жаңартуды бақылау ----
+const active=()=>S&&!S.done&&$('quiz').style.display==='block';
+function leave(){
+ if(!active()||away)return;away=true;
+ S.leaves++;S.lastLeave=Date.now();save();report('вкладкадан шықты');
+}
+function back(){
+ if(!away||!active())return;away=false;
+ $('mt').textContent='Сен тест бетінен шықтың';
+ $('mp').textContent=`Бұл туралы мұғалімге хабар жіберілді (${S.leaves}-рет). Уақыт тоқтамайды.`;
+ $('modal').classList.add('show');
+ $('warn').textContent=counts();$('warn').classList.add('show');
+}
+document.addEventListener('visibilitychange',()=>document.hidden?leave():back());
+addEventListener('blur',leave);addEventListener('focus',back);
+$('mok').onclick=()=>$('modal').classList.remove('show');
+document.addEventListener('contextmenu',e=>{if(active())e.preventDefault()});
+document.addEventListener('copy',e=>{if(active())e.preventDefault()});
+
+// ---- Бет ашылғанда: жалғастыру немесе жаңарту ----
+S=load();
+if(S&&S.done){finish()}
+else if(S){
+ // жаңарту кезінде бет алдымен «жасырын» болады — оны вкладка емес, жаңарту деп есептейміз
+ if(S.lastLeave&&Date.now()-S.lastLeave<4000&&S.leaves>0)S.leaves--;
+ S.reloads++;S.lastLeave=0;save();report('бетті жаңартты');
+ show('quiz');openQ();
+ $('mt').textContent='Сен бетті жаңарттың';
+ $('mp').textContent=`Бұл туралы мұғалімге хабар жіберілді (${S.reloads}-рет). Тест тоқтаған жерінен жалғасады, уақыт тоқтамайды.`;
+ $('modal').classList.add('show');$('warn').textContent=counts();$('warn').classList.add('show');
+}
+</script>
+</body>
+</html>
